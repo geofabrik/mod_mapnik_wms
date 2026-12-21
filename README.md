@@ -56,7 +56,8 @@ Before you install mod\_mapnik\_wms, make sure to have a working Mapnik
 installation, including the style sheet you want to use, with the
 database connection and shape files properly set up and configured. Test
 that with generate\_image.py from the OSM Mapnik package, or with
-nik2img.py. **Do not continue with mod\_mapnik\_wms installation if you
+[Nik5](https://codeberg.org/Geofabrik/Nik5).
+**Do not continue with mod\_mapnik\_wms installation if you
 are unsure whether your Mapnik installation works at all.**
 
 Your Apache configuration must be modified to load the new module. If
