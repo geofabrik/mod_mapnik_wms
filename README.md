@@ -142,7 +142,7 @@ The following options control if and how layers are exposed to the client:
 ## API keys
 
 This module is used by Geofabrik to serve WMS content to paying
-customers. Since not all WMS clients support HTTP authentication, Gepfabrol
+customers. Since not all WMS clients support HTTP authentication, Geofabrik
 embed a customer specific API key in the URL
 (`http://servername/hashkey?...`). The module can check whether the
 given key is allowed and block access otherwise.
