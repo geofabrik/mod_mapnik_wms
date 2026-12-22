@@ -784,12 +784,11 @@ int wms_getmap(request_rec *r)
             mymap->zoom_to_box(box2d<double>(bboxvals[0], bboxvals[1], bboxvals[2], bboxvals[3]));
             mymap->resize(n_width, n_height);
             // since the map object will be reused later, we cannot make persistent changes to it
-            boost::optional<mapnik::color> oldbackground;
+            auto oldbackground = mymap->background();
 
             if (transparent && !strcasecmp(transparent, "true") && transparency_allowed)
             {
 				ap_log_rerror(APLOG_MARK, APLOG_TRACE2, 0, r, "transparent");
-                oldbackground = mymap->background();
                 mymap->set_background(mapnik::color(0,0,0,0));
             }
             else if (bgcolor && strlen(bgcolor)>2)
@@ -805,7 +804,6 @@ int wms_getmap(request_rec *r)
                 }
                 char buffer[16];
                 snprintf(buffer, 16, "#%s", bgcolor);
-                oldbackground = mymap->background();
                 mymap->set_background(mapnik::color(buffer));
             }
 
@@ -844,7 +842,7 @@ int wms_getmap(request_rec *r)
             ren.apply();
             ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "Rendering complete");
 
-            if (oldbackground) mymap->set_background(oldbackground.get());
+            if (oldbackground) mymap->set_background(*oldbackground);
             
             attempts = 0; // exit loop later
 
