@@ -658,8 +658,6 @@ int wms_getmap(request_rec *r)
     
 	ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "NEW REQUEST: %s", r->the_request);
 
-    char *type;
-    char *customer_id;
     char *user_key = NULL;
 
     if (config->prefix)
@@ -838,7 +836,7 @@ int wms_getmap(request_rec *r)
              * suffers.
              */
 			ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "wms image start rendering. w=%d h=%d area=%d format=%s srs=%s layers=%s",
-					mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs);
+					mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs, layers);
             ren.apply();
             ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "Rendering complete");
 
@@ -875,7 +873,7 @@ int wms_getmap(request_rec *r)
             }
 
 			ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "wms image sent. w=%d h=%d area=%d format=%s srs=%s layers=%s",
-					mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs);
+					mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs, layers);
         }
 /*
         catch ( const mapnik::config_error & ex )
