@@ -90,19 +90,19 @@ int wms_initialize(server_rec *s, struct wms_cfg *cfg, apr_pool_t *p)
         return OK;
     }
 
-	apr_time_t init_start = apr_time_now();
+    apr_time_t init_start = apr_time_now();
 
-	ap_log_error(APLOG_MARK, APLOG_TRACE1, 0, s, "wms_initialize start");
+    ap_log_error(APLOG_MARK, APLOG_TRACE1, 0, s, "wms_initialize start");
 
     if (!cfg->datasource_count)
     {
-		ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: datasource_count");
+        ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: datasource_count");
         return HTTP_INTERNAL_SERVER_ERROR;
     }
 
     if (!cfg->font_count)
     {
-		ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: font_count");
+        ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: font_count");
         return HTTP_INTERNAL_SERVER_ERROR;
     }
 
@@ -114,18 +114,18 @@ int wms_initialize(server_rec *s, struct wms_cfg *cfg, apr_pool_t *p)
 
     if (!cfg->map)
     {
-		ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: map");
+        ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: map");
         return HTTP_INTERNAL_SERVER_ERROR;
     }
 
     if (!cfg->url)
     {
-		ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: url");
+        ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: url");
         return HTTP_INTERNAL_SERVER_ERROR;
     }
     if (!cfg->title)
     {
-		ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: title");
+        ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: title");
         return HTTP_INTERNAL_SERVER_ERROR;
     }
 
@@ -140,15 +140,15 @@ int wms_initialize(server_rec *s, struct wms_cfg *cfg, apr_pool_t *p)
 
     if (!load_configured_map(s, cfg))
     {
-		ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: load_configured_map");
+        ap_log_error(APLOG_MARK, APLOG_ERR, 0, s, "Internal Server Error: load_configured_map");
         return HTTP_INTERNAL_SERVER_ERROR;
     }
 
-	double init_duration = (apr_time_now() - init_start)/APR_USEC_PER_SEC;
-	if (init_duration > 2.0) {
-		ap_log_error(APLOG_MARK, APLOG_WARNING, 0, s, "wms_initialize too very long! finished in %fs", init_duration);
-	}
-	ap_log_error(APLOG_MARK, APLOG_DEBUG, 0, s, "wms_initialize finished in %fs", init_duration);
+    double init_duration = (apr_time_now() - init_start)/APR_USEC_PER_SEC;
+    if (init_duration > 2.0) {
+        ap_log_error(APLOG_MARK, APLOG_WARNING, 0, s, "wms_initialize too very long! finished in %fs", init_duration);
+    }
+    ap_log_error(APLOG_MARK, APLOG_DEBUG, 0, s, "wms_initialize finished in %fs", init_duration);
 
     return OK;
 }
@@ -553,7 +553,7 @@ int wms_getmap(request_rec *r)
     if (!styles) return wms_error(r, APLOG_DEBUG, "MissingDimensionValue", "required parameter 'styles' not set");
     if (!format) return wms_error(r, APLOG_DEBUG, "MissingDimensionValue", "required parameter 'format' not set");
 
-	ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "layers parameter: '%s'", layers);
+    ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "layers parameter: '%s'", layers);
 
     int n_width = atoi(width);
     int n_height = atoi(height);
@@ -620,7 +620,7 @@ int wms_getmap(request_rec *r)
         // then kill layer selection and return everything.
         if  (!strcmp(token, config->top_layer_name))
         {
-			ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layermap clear, found top-level layer '%s'", token);
+            ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layermap clear, found top-level layer '%s'", token);
             layermap.clear();
             break;
         }
@@ -628,19 +628,19 @@ int wms_getmap(request_rec *r)
         // if the layer refers to a layer group handle,
         // add all members of that layer group
         transparency_allowed = true;
-		ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layermap handle token '%s'", token);
+        ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layermap handle token '%s'", token);
         for (struct layer_group *lg = config->first_layer_group; lg; lg = lg->next)
         {
             if (!strcmp(token, lg->grouphandle))
             {
-				ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "-> found group handle");
+                ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "-> found group handle");
                 char *saveptr2;
                 char *dup2 = apr_pstrdup(r->pool, lg->sublayers);
                 const char *token2 = strtok_r(dup2, ",", &saveptr2);
                 while (token2)
                 {
                     layermap.insert(token2);
-					ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "   -> layermap insert %s", token2);
+                    ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "   -> layermap insert %s", token2);
                     token2 = strtok_r(NULL, ",", &saveptr2);
                 }
                 token = NULL;
@@ -654,9 +654,9 @@ int wms_getmap(request_rec *r)
 
         token = strtok_r(NULL, ",", &saveptr1);
     }
-	ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layermap end processing");
+    ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layermap end processing");
     
-	ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "NEW REQUEST: %s", r->the_request);
+    ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "NEW REQUEST: %s", r->the_request);
 
     char *user_key = NULL;
 
@@ -664,7 +664,7 @@ int wms_getmap(request_rec *r)
     {
         if (strncmp(r->uri, config->prefix, strlen(config->prefix)))
         {
-			ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "uri '%s' does not begin with configured prefix '%s'", r->uri, config->prefix);
+            ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "uri '%s' does not begin with configured prefix '%s'", r->uri, config->prefix);
             return http_error(r, HTTP_NOT_FOUND, "Not Found", exceptions);
         }
     }
@@ -679,7 +679,7 @@ int wms_getmap(request_rec *r)
     if (config->key_db)
     {
         user_key = apr_pstrdup(r->pool, r->uri + 1 + (config->prefix ? strlen(config->prefix) : 0));
-		ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "checking key '%s' extracted from URI '%s'", user_key, r->uri);
+        ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "checking key '%s' extracted from URI '%s'", user_key, r->uri);
         char *delim = strpbrk(user_key, "/?");
         if (delim) 
         {
@@ -698,7 +698,7 @@ int wms_getmap(request_rec *r)
 
         if (!k)
         {
-			ap_log_rerror(APLOG_MARK, APLOG_ERR, 0, r, "key %s not configured", user_key);
+            ap_log_rerror(APLOG_MARK, APLOG_ERR, 0, r, "key %s not configured", user_key);
             return http_error(r, HTTP_FORBIDDEN, "Key not known", exceptions);
         }
 
@@ -739,7 +739,7 @@ int wms_getmap(request_rec *r)
         if (!strncasecmp(config->srs_def[i], srscmp, strlen(srscmp)))
         {
             strcpy(proj_srs_string, config->srs_def[i] + strlen(srscmp));
-			ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "setting custom SRS %s to %s", srs, proj_srs_string);
+            ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "setting custom SRS %s to %s", srs, proj_srs_string);
         }
     }
 
@@ -754,8 +754,8 @@ int wms_getmap(request_rec *r)
             if (!strncasecmp(config->key_srs_def[i], srscmp, strlen(srscmp)))
             {
                 strcpy(proj_srs_string, config->key_srs_def[i] + strlen(srscmp));
-				ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "layers parameter: '%s'", layers);
-				ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "setting custom SRS for key %s SRS %s to: %s", user_key, srs , proj_srs_string);
+                ap_log_rerror(APLOG_MARK, APLOG_DEBUG, 0, r, "layers parameter: '%s'", layers);
+                ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "setting custom SRS for key %s SRS %s to: %s", user_key, srs , proj_srs_string);
             }
         }
     }
@@ -777,7 +777,7 @@ int wms_getmap(request_rec *r)
     {
         try 
         {
-			ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "Configuring map parameters");
+            ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "Configuring map parameters");
             mymap->set_srs(proj_srs_string);
             mymap->zoom_to_box(box2d<double>(bboxvals[0], bboxvals[1], bboxvals[2], bboxvals[3]));
             mymap->resize(n_width, n_height);
@@ -786,12 +786,12 @@ int wms_getmap(request_rec *r)
 
             if (transparent && !strcasecmp(transparent, "true") && transparency_allowed)
             {
-				ap_log_rerror(APLOG_MARK, APLOG_TRACE2, 0, r, "transparent");
+                ap_log_rerror(APLOG_MARK, APLOG_TRACE2, 0, r, "transparent");
                 mymap->set_background(mapnik::color(0,0,0,0));
             }
             else if (bgcolor && strlen(bgcolor)>2)
             {
-				ap_log_rerror(APLOG_MARK, APLOG_TRACE2, 0, r, "bgcolor=%s", bgcolor);
+                ap_log_rerror(APLOG_MARK, APLOG_TRACE2, 0, r, "bgcolor=%s", bgcolor);
                 if (!strncmp("0x", bgcolor, 2))
                 {
                     bgcolor += 2;
@@ -810,21 +810,20 @@ int wms_getmap(request_rec *r)
             
             for (std::vector<mapnik::layer>::reverse_iterator i = mymap->layers().rbegin(); i != mymap->layers().rend(); i++)
             {
-                if (layermap.empty())
-		{
+                if (layermap.empty()) {
+                    i->set_active(true);
+                    ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layer enable %s (empty layermap)", i->name().c_str());
+                }
+                else if (layermap.find(i->name()) != layermap.end())
+                {
                    i->set_active(true);
-				   ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layer enable %s (empty layermap)", i->name().c_str());
-		}
-		else if (layermap.find(i->name()) != layermap.end())
-		{
-                   i->set_active(true);
-		   ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layer disable %s (present in layermap)", i->name().c_str());
-		}
-		else
-		{
+                   ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layer disable %s (present in layermap)", i->name().c_str());
+                }
+                else
+                {
                    i->set_active(false);
-		   ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layer disable %s (not in layermap)", i->name().c_str());
-		}
+                   ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "layer disable %s (not in layermap)", i->name().c_str());
+                }
             }
 
             image_32 buf(mymap->width(),mymap->height());
@@ -835,8 +834,8 @@ int wms_getmap(request_rec *r)
              * is worth looking out for. we will fix this to return the right image but quality
              * suffers.
              */
-			ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "wms image start rendering. w=%d h=%d area=%d format=%s srs=%s layers=%s",
-					mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs, layers);
+            ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "wms image start rendering. w=%d h=%d area=%d format=%s srs=%s layers=%s",
+                mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs, layers);
             ren.apply();
             ap_log_rerror(APLOG_MARK, APLOG_TRACE1, 0, r, "Rendering complete");
 
@@ -872,8 +871,8 @@ int wms_getmap(request_rec *r)
                 rv = wms_error(r, APLOG_DEBUG, "InvalidFormat", "Cannot deliver requested data format ('%s')", format);
             }
 
-			ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "wms image sent. w=%d h=%d area=%d format=%s srs=%s layers=%s",
-					mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs, layers);
+            ap_log_rerror(APLOG_MARK, APLOG_INFO, 0, r, "wms image sent. w=%d h=%d area=%d format=%s srs=%s layers=%s",
+                mymap->width(), mymap->height(), mymap->width()*mymap->height(), format, srs, layers);
         }
 /*
         catch ( const mapnik::config_error & ex )
